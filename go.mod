@@ -1,4 +1,4 @@
-module cfgrdr
+module github.com/ppreeper/cfgrdr
 
 go 1.27.4
 

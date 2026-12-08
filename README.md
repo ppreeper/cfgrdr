@@ -7,6 +7,28 @@ any format viper supports: **JSON, TOML, YAML, HCL, INI, env files, Java
 properties**. The format is inferred from the file extension, or you can
 override it with `-type`.
 
+## Installation
+
+Requires Go 1.27 or later. Install the latest release with:
+
+```console
+go install github.com/ppreeper/cfgrdr@latest
+```
+
+The binary lands in `$(go env GOPATH)/bin` — make sure that directory is on
+your `PATH`.
+
+Or build from source:
+
+```console
+git clone https://github.com/ppreeper/cfgrdr
+cd cfgrdr
+go build -o cfgrdr .
+```
+
+> **Note:** `@latest` resolves to the most recent tagged release; until the
+> first tag is pushed, build from source instead.
+
 ## Usage
 
 ```
@@ -111,12 +133,6 @@ $ cfgrdr config.yaml ports
 
 > **Note:** HCL (v1) blocks are decoded by viper as lists of maps, so fetch a
 > block whole (`cfgrdr config.hcl service`) rather than traversing into it.
-
-## Build
-
-```console
-go build -o cfgrdr .
-```
 
 ## Test
 
