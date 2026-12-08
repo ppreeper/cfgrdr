@@ -8,6 +8,9 @@
 *.so
 *.dylib
 
+# This project's compiled binary
+/cfgrdr
+
 # Test binary, built with `go test -c`
 *.test
 

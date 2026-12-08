@@ -1,0 +1,24 @@
+version: "2"
+
+linters:
+  # Defaults (errcheck, govet, ineffassign, staticcheck, unused) plus
+  # security and style linters.
+  enable:
+    - gosec
+    - gocritic
+
+  settings:
+    errcheck:
+      # This is a CLI: writing to stdout/stderr is the whole job, and a
+      # failed write (e.g. a closed pipe) is not actionable, so do not
+      # require checks.
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+
+  exclusions:
+    rules:
+      - linters:
+          - errcheck
+        text: "Error return value of `fmt\\.Fprint"
